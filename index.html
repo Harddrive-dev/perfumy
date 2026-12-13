@@ -140,7 +140,7 @@ list.addEventListener('click',e=>{
   fc.textContent=fav.size?`(${fav.size})`:'';
 });
 document.getElementById('up').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
-fetch('produkty.json').then(r=>r.json()).then(d=>{
+fetch('produkty.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{
   items=d.sort((a,b)=>a.b.localeCompare(b.b,'pl')||a.n.localeCompare(b.n,'pl'));
   show();
 }).catch(()=>{list.innerHTML='<p class="empty">Nie udało się wczytać produktów. Odśwież stronę.</p>'});
