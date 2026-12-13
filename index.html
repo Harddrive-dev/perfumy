@@ -58,6 +58,7 @@ h2{margin:2px 0 4px;font-size:26px;line-height:1.15;font-weight:800}
 .ty{margin:0;color:var(--soft);font-size:18px}
 .dol{display:inline-block;margin:10px 0 0;padding:4px 12px;border-radius:8px;background:var(--dol);color:var(--dolink);font-weight:600;font-size:17px;align-self:flex-start}
 .op{margin:12px 0 0}
+.qt{margin:6px 0 0;font-weight:600;font-size:18px}
 .nu{margin:8px 0 0;color:var(--soft);font-size:17px}
 .bot{margin-top:auto;padding-top:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .pr{font-size:34px;font-weight:800;line-height:1}
@@ -100,6 +101,7 @@ document.getElementById('cpb').addEventListener('click',async()=>{
 });
 const G={d:'Damskie',m:'Męskie',u:'Unisex'};
 const tt=i=>(G[i.k]?G[i.k]+' · ':'')+i.t;
+const qty=n=>n==1?'Dostępna 1 sztuka':(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20))?`Dostępne ${n} sztuki`:`Dostępne ${n} sztuk`;
 const names={p:'perfum',d:'perfum damskich',m:'perfum męskich',u:'perfum unisex',k:'kremów i kosmetyków',f:'ulubionych produktów'};
 function card(it){
   const fv=fav.has(it.id);
@@ -107,6 +109,7 @@ function card(it){
   return `<article data-id="${esc(it.id)}">
 <img class="ph" src="${esc(it.p[0]||'')}" alt="${esc(it.b+' '+it.n)}" loading="lazy">${th}
 <p class="br">${esc(it.b)}</p><h2>${esc(it.n)}</h2><p class="ty">${esc(tt(it))}</p>
+<p class="qt">${qty(it.q||1)}</p>
 ${it.r?'<span class="dol">Dolewka – wkład uzupełniający</span>':''}
 ${it.o?`<p class="op">${esc(it.o)}</p>`:''}
 ${it.nu?`<p class="nu">Nuty: ${esc(it.nu)}</p>`:''}
