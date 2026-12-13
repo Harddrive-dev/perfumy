@@ -92,19 +92,21 @@ try{fav=new Set(JSON.parse(localStorage.getItem('ulubione')||'[]'))}catch(e){}
 const save=()=>{try{localStorage.setItem('ulubione',JSON.stringify([...fav]))}catch(e){}};
 const list=document.getElementById('list'),info=document.getElementById('info'),fc=document.getElementById('fc');
 const cp=document.getElementById('cp'),cpm=document.getElementById('cpm'),cpt=document.getElementById('cpt');
-const listText=()=>{const s=items.filter(i=>fav.has(i.id));return 'Dzień dobry, interesują mnie:\n'+s.map((i,n)=>`${n+1}. ${i.b} ${i.n} (${i.t}) – ${i.c} zł\n   EAN: ${i.id}`).join('\n')+`\n\nRazem: ${s.reduce((a,i)=>a+i.c,0)} zł`};
+const listText=()=>{const s=items.filter(i=>fav.has(i.id));return 'Dzień dobry, interesują mnie:\n'+s.map((i,n)=>`${n+1}. ${i.b} ${i.n} (${tt(i)}) – ${i.c} zł\n   EAN: ${i.id}`).join('\n')+`\n\nRazem: ${s.reduce((a,i)=>a+i.c,0)} zł`};
 document.getElementById('cpb').addEventListener('click',async()=>{
   const t=listText();cpt.value=t;
   try{await navigator.clipboard.writeText(t);cpm.textContent='Skopiowano. Teraz wklej listę w wiadomości.';cpt.hidden=true}
   catch(e){cpt.hidden=false;cpt.focus();cpt.select();cpm.textContent='Zaznacz tekst poniżej, przytrzymaj palec i wybierz „Kopiuj”.'}
 });
+const G={d:'Damskie',m:'Męskie',u:'Unisex'};
+const tt=i=>(G[i.k]?G[i.k]+' · ':'')+i.t;
 const names={p:'perfum',d:'perfum damskich',m:'perfum męskich',u:'perfum unisex',k:'kremów i kosmetyków',f:'ulubionych produktów'};
 function card(it){
   const fv=fav.has(it.id);
   const th=it.p.length>1?`<div class="th">${it.p.map((p,i)=>`<button class="${i?'':'on'}" data-src="${esc(p)}" aria-label="Zdjęcie ${i+1}"><img src="${esc(p)}" alt="" loading="lazy"></button>`).join('')}</div>`:'';
   return `<article data-id="${esc(it.id)}">
 <img class="ph" src="${esc(it.p[0]||'')}" alt="${esc(it.b+' '+it.n)}" loading="lazy">${th}
-<p class="br">${esc(it.b)}</p><h2>${esc(it.n)}</h2><p class="ty">${esc(it.t)}</p>
+<p class="br">${esc(it.b)}</p><h2>${esc(it.n)}</h2><p class="ty">${esc(tt(it))}</p>
 ${it.r?'<span class="dol">Dolewka – wkład uzupełniający</span>':''}
 ${it.o?`<p class="op">${esc(it.o)}</p>`:''}
 ${it.nu?`<p class="nu">Nuty: ${esc(it.nu)}</p>`:''}
